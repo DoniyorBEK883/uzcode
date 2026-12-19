@@ -1,0 +1,99 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "UZCODE",
+  "scopeName": "source.uzcode",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.uzcode",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.uzcode",
+      "begin": "[fF]?\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.uzcode",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.uzcode",
+          "match": "\\{[^}]*\\}"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.uzcode",
+      "begin": "(?<![\\p{L}\\d_])[fF]?'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.uzcode",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "match": "\\b(funksiya)\\s+([\\p{L}_][\\p{L}\\d_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.uzcode"
+        },
+        "2": {
+          "name": "entity.name.function.uzcode"
+        }
+      }
+    },
+    {
+      "match": "\\b(klass)\\s+([\\p{L}_][\\p{L}\\d_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.uzcode"
+        },
+        "2": {
+          "name": "entity.name.type.class.uzcode"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.uzcode",
+      "match": "\\b(agar|aksagar|aks_holda|toki|takrorla|ichida|qaytar|toxtat|to['‘’ʻʼ]xtat|davom_et|olib_kel|urinib_kor|urinib_ko['‘’ʻʼ]r|xato_bolsa|xato_bo['‘’ʻʼ]lsa|nihoyat|xato_chiqar|umumiy|otkaz|o['‘’ʻʼ]tkaz)\\b"
+    },
+    {
+      "name": "keyword.operator.logical.uzcode",
+      "match": "\\b(va|yoki|emas)\\b"
+    },
+    {
+      "name": "constant.language.uzcode",
+      "match": "\\b(Rost|Yolg['‘’ʻʼ]?on|Bo['‘’ʻʼ]sh)(?![\\p{L}\\d_])"
+    },
+    {
+      "name": "variable.language.uzcode",
+      "match": "\\b(bu|ota)\\b"
+    },
+    {
+      "name": "support.function.builtin.uzcode",
+      "match": "\\b(chiqar|kirit|son|kasr|matn|mantiq|turi|oraliq|uzunlik|qosh|yigindi|eng_katta|eng_kichik|tartiblangan|teskari|yaxlitla|mutlaq|royxat|lugat|juftla|raqamla|hammasi|birortasi|belgi|belgi_kodi|fayl_oqi|fayl_yoz|fayl_qosh|ekranni_tozala|chiqish)(?=\\s*\\()"
+    },
+    {
+      "name": "entity.name.namespace.uzcode",
+      "match": "\\b(veb|matematika|tasodifiy|vaqt|tizim)\\b(?=\\s*\\.)"
+    },
+    {
+      "name": "entity.name.function.call.uzcode",
+      "match": "(?<=\\.)[\\p{L}_][\\p{L}\\d_]*(?=\\s*\\()"
+    },
+    {
+      "name": "entity.name.function.call.uzcode",
+      "match": "\\b[\\p{L}_][\\p{L}\\d_]*(?=\\s*\\()"
+    },
+    {
+      "name": "constant.numeric.uzcode",
+      "match": "\\b\\d[\\d_]*(\\.\\d+)?([eE][+-]?\\d+)?\\b"
+    },
+    {
+      "name": "keyword.operator.uzcode",
+      "match": "\\*\\*|//|==|!=|<=|>=|\\+=|-=|\\*=|/=|%=|[+\\-*/%<>=]"
+    }
+  ]
+}

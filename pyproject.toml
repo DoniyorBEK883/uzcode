@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uzcode"
+version = "1.1.0"
+description = "UZCODE — o'zbekcha dasturlash tili"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Xumoyun Xakimjonov" }]
+
+[project.scripts]
+uzcode = "uzcode:main"
+
+[tool.setuptools]
+py-modules = ["uzcode"]

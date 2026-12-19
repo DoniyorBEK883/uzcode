@@ -1,0 +1,91 @@
+{
+  "name": "uzcode",
+  "displayName": "UZCODE",
+  "description": "UZCODE — o'zbekcha dasturlash tili: kodni ranglash, snippetlar va ▶ Ishga tushirish tugmasi",
+  "version": "1.1.0",
+  "publisher": "xumoyun",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xumoyun/uzcode"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "uzcode",
+        "aliases": [
+          "UZCODE",
+          "uzcode"
+        ],
+        "extensions": [
+          ".uz"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "uzcode",
+        "scopeName": "source.uzcode",
+        "path": "./syntaxes/uzcode.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "uzcode.ishgaTushir",
+        "title": "UZCODE: Ishga tushirish",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "uzcode.ishgaTushir",
+          "when": "resourceLangId == uzcode",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "uzcode.ishgaTushir",
+          "when": "resourceLangId == uzcode",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "uzcode.ishgaTushir",
+        "key": "f5",
+        "when": "editorLangId == uzcode"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "uzcode",
+        "path": "./snippets/uzcode.json"
+      }
+    ],
+    "configuration": {
+      "title": "UZCODE",
+      "properties": {
+        "uzcode.buyruq": {
+          "type": "string",
+          "default": "uzcode",
+          "description": "UZCODE ni ishga tushiradigan buyruq (masalan: uzcode yoki python C:\\\\UZCODE\\\\uzcode.py)"
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:uzcode",
+    "onCommand:uzcode.ishgaTushir"
+  ]
+}

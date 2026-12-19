@@ -1,0 +1,70 @@
+{
+  "chiqar": {
+    "prefix": "chiqar",
+    "body": [
+      "chiqar($1)"
+    ],
+    "description": "Ekranga chiqarish"
+  },
+  "agar": {
+    "prefix": "agar",
+    "body": [
+      "agar ${1:shart}:",
+      "    $0"
+    ],
+    "description": "Shart"
+  },
+  "agar-aks": {
+    "prefix": "agaraks",
+    "body": [
+      "agar ${1:shart}:",
+      "    $2",
+      "aks_holda:",
+      "    $0"
+    ],
+    "description": "Agar / aks holda"
+  },
+  "takrorla": {
+    "prefix": "takrorla",
+    "body": [
+      "takrorla ${1:i} ichida oraliq(${2:10}):",
+      "    $0"
+    ],
+    "description": "Takrorlash"
+  },
+  "toki": {
+    "prefix": "toki",
+    "body": [
+      "toki ${1:shart}:",
+      "    $0"
+    ],
+    "description": "While sikli"
+  },
+  "funksiya": {
+    "prefix": "funksiya",
+    "body": [
+      "funksiya ${1:nom}(${2:parametr}):",
+      "    $0"
+    ],
+    "description": "Funksiya"
+  },
+  "klass": {
+    "prefix": "klass",
+    "body": [
+      "klass ${1:Nom}:",
+      "    funksiya boshlash($2):",
+      "        $0"
+    ],
+    "description": "Klass"
+  },
+  "veb": {
+    "prefix": "veb",
+    "body": [
+      "olib_kel veb",
+      "",
+      "veb.yozuv(\"${1:Salom!}\")",
+      "veb.ishga_tushir(\"${2:Sayt}\")"
+    ],
+    "description": "Web sayt"
+  }
+}

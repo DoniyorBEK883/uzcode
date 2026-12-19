@@ -3,11 +3,11 @@
   "displayName": "UZCODE",
   "description": "UZCODE — o'zbekcha dasturlash tili: kodni ranglash, snippetlar va ▶ Ishga tushirish tugmasi",
   "version": "1.1.0",
-  "publisher": "xumoyun",
+  "publisher": "doniyorbek",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xumoyun/uzcode"
+    "url": "https://github.com/DoniyorBEK883/uzcode"
   },
   "engines": {
     "vscode": "^1.60.0"

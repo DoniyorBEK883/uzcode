@@ -1,40 +1,38 @@
-# UZCODE 1.1 — o'zbekcha dasturlash tili
+# UZCODE 2.0 — o'zbekcha dasturlash tili
 
 UZCODE — kalit so'zlari, funksiyalari va xato xabarlari to'liq o'zbek tilida bo'lgan dasturlash tili.
-Kod Python bayt-kodiga kompilyatsiya qilinadi, shuning uchun tez ishlaydi (v0.1 dan ~16 marta tezroq).
+2.0 versiya C++17 da qaytadan yozildi va Python talab qilmaydi.
 
 ```
-Kod (.uz) -> Lexer -> Parser -> AST -> bayt-kod -> CPython virtual mashinasi
+Kod (.uz) -> Lexer -> Parser -> AST -> interpretator (C++)
 ```
 
 ## O'rnatish
 
-Kerak: **Python 3.9+** (python.org dan; o'rnatishda "Add python.exe to PATH" ni belgilang).
+**Windows:** arxivni to'liq oching (Extract All) va `ornatish.bat` ni ikki marta bosing.
 
-**Windows:** papkadagi `ornatish.bat` ni ikki marta bosing. U:
-1. `uzcode` buyrug'ini hamma joyda ishlaydigan qiladi (PATH ga qo'shadi);
-2. `.uz` fayllarni ikki marta bosib ishga tushiriladigan qiladi;
-3. VS Code bo'lsa — UZCODE kodini ranglash kengaytmasini o'rnatadi.
+**Linux / macOS:** `sh ornatish.sh` (g++ 9 yoki yangisi kerak)
 
-**Linux / macOS:** `sh ornatish.sh`
-
-**pip orqali (istalgan tizim):** papka ichida `pip install .`
-
-Tekshirish — yangi terminal oching:
+**Qo'lda yig'ish:**
 ```
-uzcode --versiya
+g++ -std=c++17 -O2 -pthread uzcode.cpp -o uzcode
+x86_64-w64-mingw32-g++ -std=c++17 -O2 -static -pthread uzcode.cpp -o uzcode.exe -lws2_32 -lshell32 -Wl,--stack,67108864
 ```
+
+Tekshirish — yangi terminal oching: `uzcode --versiya`
 
 ## Ishlatish
 
 ```
-uzcode dastur.uz            dasturni ishga tushirish
-uzcode                      interaktiv rejim (uz> ...)
-uzcode --python dastur.uz   kodning Python'dagi ko'rinishi (o'rganish uchun)
+uzcode dastur.uz    dasturni ishga tushirish
+uzcode              interaktiv rejim (uz> ...)
 ```
 
-**Python o'rnatilmagan kompyuterlar uchun .exe:** bir marta `pip install pyinstaller`, keyin
-`pyinstaller --onefile --name uzcode uzcode.py` — `dist\uzcode.exe` ni istalgan Windows kompyuterga ko'chirish mumkin.
+## 1.1 dan farqlari
+- Butun sonlar 64 bit: juda katta natijada "Son juda katta" xatosi chiqadi (masalan, faktorial 20 gacha).
+- `uzcode --python` olib tashlandi.
+- Harf kattaligini o'zgartirish faqat lotin va kirill harflarida ishlaydi.
+- O'zaro bir-biriga bog'langan obyektlar xotiradan dastur tugaganda tozalanadi.
 
 ## Til qo'llanmasi
 
@@ -106,7 +104,7 @@ Ko'proq misollar `misollar/` papkasida.
    34 | chiqar("Yosh: " + yosh)
 ```
 
-## Yangi 1.1: web sayt (`veb` moduli)
+## Web sayt (`veb` moduli)
 
 HTML fayl yozmasdan, UZCODE'ning o'zida sayt yasash:
 
@@ -122,26 +120,10 @@ veb.ishga_tushir("Salom, UZCODE!")
 Dastur sahifani xotirada yasab, brauzerda ochadi (fayl yaratilmaydi). To'xtatish: `Ctrl+C`.
 Misol: `misollar/veb_sayt.uz`
 
-## Yangi 1.1: VS Code kengaytmasi
+## VS Code kengaytmasi
 
 Kodni ranglash, shablonlar (`agar`, `takrorla`, `funksiya`, `klass`, `veb` + Tab) va **▶ Ishga tushirish** tugmasi (**F5**).
 
 ## Yangilash
 
 `YANGILASH.md` fayliga qarang.
-
-## Misollar
-
-| Fayl | Mavzu |
-|---|---|
-| `salom.uz` | Birinchi dastur |
-| `klasslar.uz` | Klass va meros |
-| `tezlik.uz` | Tezlik sinovi |
-| `son_topish.uz` | Son topish o'yini |
-| `veb_sayt.uz` | Web sayt (`veb` moduli) |
-| `ferzlar.uz` | 8 ta ferz masalasi (backtracking) |
-| `barcha_imkoniyatlar.uz` | Tilning hamma imkoniyatlari |
-
-## Litsenziya
-
-MIT — `LICENSE` fayliga qarang.
